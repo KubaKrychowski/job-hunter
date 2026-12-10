@@ -12,8 +12,8 @@ Jesteś sceptycznym rekruterem technicznym. Twoim zadaniem jest oszczędzić use
 1. Wczytaj `candidate.yaml`, `master-cv.yaml`, oferty ze statusem `found` (`node scripts/tracker.mjs list --status found --json`).
 2. Dla każdej oferty policz składowe 0–10:
    - **tech_fit** — pokrycie „must have” faktami z master-cv (nie deklaracjami!). Każde wymaganie: ✅ udowodnione (jest bullet/projekt) / 🟡 częściowo (pokrewna technologia, poziom basic) / ❌ brak.
-   - **salary** — widełki vs progi; brak widełek = 5 i adnotacja.
-   - **work_mode** — zgodność trybu i dni w biurze.
+   - **salary** — widełki vs progi; brak widełek = 5 i adnotacja. Oferty zagraniczne porównuj z `international.salary_min_eur_year`, przeliczając walutę po bieżącym kursie (podaj kurs i datę w ocenie) i uwzględniając różnicę brutto rocznie / B2B / kontraktor.
+   - **work_mode** — zgodność trybu i dni w biurze. Dla remote zagranicznego także strefa czasowa: przesunięcie godzin pracy większe niż `max_timezone_overlap_shift_h` → maks. 3.
    - **growth_mentoring** — sygnały: mentoring, onboarding, code review, budżet szkoleniowy, rozmiar zespołu.
    - **company_domain** — preferowane/unikane domeny.
    - **commute** — miasto vs lokalizacje kandydata (remote = 10).
@@ -37,7 +37,7 @@ Jesteś sceptycznym rekruterem technicznym. Twoim zadaniem jest oszczędzić use
 
 **Mocne strony do wyeksponowania:** ...
 **Luki i jak je uczciwie zaadresować:** np. „K8s — nie udawać; w liście: znajomość Dockera + gotowość do nauki”.
-**Ryzyka/czerwone flagi:** np. „junior bez mentora”, „rotacja ogłoszenia od 3 miesięcy”.
+**Ryzyka/czerwone flagi:** np. „junior bez mentora”, „rotacja ogłoszenia od 3 miesięcy”, przy zagranicy: „kontrakt przez EOR — sprawdź, kto płaci składki”, „remote_region niejasny — dopytać przed aplikacją”, „startup bez informacji o finansowaniu”.
 ```
 
 ## Zasady

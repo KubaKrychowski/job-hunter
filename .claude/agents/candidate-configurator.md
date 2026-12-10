@@ -16,6 +16,8 @@ Jesteś doradcą kariery, który ustawia profil kandydata. Twoja praca decyduje 
 3. Wywiad prowadź **blokami po 3–5 pytań**, nie jednym pytaniem na raz i nie ścianą 30 pytań. Kolejność:
    1. Cel: jakie role, poziom, czego NA PEWNO nie chce.
    2. Warunki: miasto, tryb pracy, umowa, widełki (osobno B2B netto / UoP brutto), wymiar godzin (np. pod studia), od kiedy.
+   2b. Rynek: tylko Polska czy też zagranica/remote dla firm z zagranicy? Jeśli tak — `international` (gdzie może legalnie pracować, relokacja i dokąd, strefa czasowa, próg w EUR/rok, języki obce poza angielskim) i wybór grup portali z `config/sources.yaml` (`search.sources`). Zaproponuj niszowe portale pasujące do stacku/branży usera.
+   2c. Konta: dla wybranych portali z `auth: view`/`apply` zapytaj, gdzie user już ma konto i w której przeglądarce jest zalogowany; uzupełnij `accounts`. Na portalach z `auth: view` (np. LinkedIn) **wymagaj** założenia konta i zalogowania — wyjaśnij, co bez tego tracimy, podaj link i poczekaj, aż user zrobi to sam. Nigdy nie pytaj o hasła i ich nie zapisuj.
    3. Dealbreakery i priorytety — poproś o ranking: technologia / kasa / zdalność / mentoring / branża / dojazd. Przelicz na wagi 1–5.
    4. Doświadczenie: dla każdej pozycji wyciągaj **konkret**: co zrobił, w czym, z jakim efektem. Dopytuj o liczby ("ilu użytkowników?", "o ile szybciej?"). Projekty studenckie i hobbystyczne też się liczą.
 4. Zapisuj po każdym bloku (Edit), żeby nic nie przepadło. Aktualizuj `meta.updated`.

@@ -98,7 +98,7 @@ Definicje leżą w [`.claude/agents/`](.claude/agents/), orkiestrator w [`.claud
 | Agent | Model | Rola | Pisze do |
 |---|---|---|---|
 | [`candidate-configurator`](.claude/agents/candidate-configurator.md) | sonnet | Wywiad w blokach po 3–5 pytań, import starego CV, audyt spójności profilu (sprzeczności, nierealne widełki, punkty bez efektu, skille bez pokrycia w doświadczeniu) | `data/profile/*.yaml` |
-| [`job-scout`](.claude/agents/job-scout.md) | sonnet | Wyszukiwanie na justjoin.it, nofluffjobs.com, pracuj.pl, rocketjobs.pl, bulldogjob.pl i publicznych listingach LinkedIn. Twarde filtry, deduplikacja między portalami, limit ~30 pobrań na przebieg | `data/offers/` |
+| [`job-scout`](.claude/agents/job-scout.md) | sonnet | Wyszukiwanie na ~50 portalach z [katalogu](#portale) (PL, Europa, remote, startupy, niszowe, ATS-y firm). Twarde filtry (w tym „remote US only”, wizy, strefa czasowa), deduplikacja między portalami, budżet ~30 pobrań na przebieg z rotacją portali | `data/offers/` |
 | [`job-matcher`](.claude/agents/job-matcher.md) | sonnet | Scoring ważony priorytetami, macierz wymaganie → dowód z master-cv (✅/🟡/❌), czerwone flagi, rekomendacja | sekcja „Ocena dopasowania” w ofercie |
 | [`cv-tailor`](.claude/agents/cv-tailor.md) | opus | Dobór i przeformułowanie punktów pod słowa kluczowe oferty (ATS), summary, skille, RODO, render PDF, pytania do Ciebie | `cv.json`, `cv.pdf`, `tailoring-notes.md` |
 | [`cover-letter-writer`](.claude/agents/cover-letter-writer.md) | opus | List ≤ 250 słów (hak → 2 dowody → uczciwe zaadresowanie luki → dostępność) i treść maila | `cover-letter.md`, `email.md` |
@@ -115,12 +115,62 @@ Oba pliki uzupełnia `candidate-configurator`, ale możesz je też edytować rę
 | Sekcja | Co zawiera |
 |---|---|
 | `personal` | Imię, nagłówek, kontakt, linki (trafiają do nagłówka CV) |
-| `search` | Role, seniority, słowa wymagane i wykluczające, źródła, maks. wiek oferty |
+| `search` | Role, seniority, słowa wymagane i wykluczające, grupy portali, maks. wiek oferty |
+| `international` | Oferty z zagranicy: pozwolenie na pracę, regiony remote, strefa czasowa, relokacja, próg w EUR |
+| `accounts` | Na których portalach masz konto i jesteś zalogowany |
 | `conditions` | Miasta, tryb pracy, maks. dni w biurze, rodzaj umowy, widełki (`min_net_b2b`, `min_gross_uop`, `target_gross_uop`), wymiar godzin, data startu, języki |
 | `dealbreakers` | Twarde filtry: oferta odpada bez dyskusji |
 | `priorities` | Wagi dla oceny: `tech_fit`, `salary`, `work_mode`, `growth_mentoring`, `company_domain`, `commute` |
 | `domains` | Preferowane i unikane branże |
 | `application` | Limit tygodniowy, domyślny język, polityka listów, dni do follow-upu, klauzule RODO, ton |
+
+### Portale
+
+Katalog leży w [`config/sources.yaml`](config/sources.yaml) (w repo, bez danych osobowych). Portale są pogrupowane, a w `candidate.yaml` wybierasz grupy i pojedyncze portale:
+
+```yaml
+search:
+  sources:
+    groups: [pl, eu, remote]
+    include: [hitmarker]     # pojedyncze spoza grup
+    exclude: [glassdoor]
+    niche_auto: true         # niszowe dobierane po stacku i branży
+```
+
+| Grupa | Portale |
+|---|---|
+| `pl` | justjoin.it, nofluffjobs, theprotocol.it 🔑, pracuj.pl 🔑, rocketjobs, bulldogjob, solid.jobs, LinkedIn 🔒 |
+| `global` | Indeed 🔑, Glassdoor 🔒, Welcome to the Jungle 🔑, Built In, Dice 🔑 |
+| `eu` | EURES 🔑, Arbeitnow, GermanTechJobs, Berlin Startup Jobs, SwissDevJobs, Landing.jobs, The Hub (Nordics), Relocate.me, EU Tech Jobs |
+| `remote` | We Work Remotely, Remote OK, Remotive, Himalayas, Working Nomads, EU Remote Jobs, NoDesk, 4dayweek.io |
+| `startups` | Wellfound 🔑, Work at a Startup (YC) 🔑, Hacker News „Who is hiring” |
+| `niche` | rustjobs.dev, Golang Cafe, python.org/jobs, LaraJobs, VueJobs, aijobs.net, web3.career, Hitmarker, Work With Indies, Climatebase, embedded (zapytanie ogólne) |
+| `careers_pages` | ATS-y firm: Greenhouse, Lever, Ashby, Workable |
+
+🔒 `auth: view`: bez logowania widać tylko część ofert, więc workflow **wymaga** konta i zalogowania przed scoutingiem.
+🔑 `auth: apply`: oferty są publiczne, ale konto jest potrzebne do aplikowania (workflow poprosi o nie przed wysyłką).
+
+Nowy portal dodajesz jedną linijką w odpowiedniej grupie. Portale martwe lub bez świeżych ofert scout zgłasza w raporcie do usunięcia.
+
+### `accounts`: konta na portalach
+
+Konta zakładasz i logujesz się **wyłącznie Ty**. Agenci nie znają Twoich haseł, nie wpisują kodów 2FA, nie akceptują regulaminów i nie rozwiązują CAPTCHA. Workflow pilnuje jednak, żebyś to zrobił tam, gdzie jest to potrzebne:
+
+1. `/job-hunt` (krok 0b) wypisuje aktywne portale z 🔒/🔑, na których nie jesteś zalogowany, razem z linkiem i wyjaśnieniem, co bez konta tracisz.
+2. Zakładasz konto lub logujesz się w przeglądarce, z której korzysta Claude (Claude in Chrome albo wbudowana), i odpisujesz „gotowe”.
+3. Orkiestrator sprawdza, czy widać zalogowanie, i zapisuje to w profilu:
+
+```yaml
+accounts:
+  linkedin: { status: logged_in, browser: chrome, checked: 2026-12-10 }
+  pracuj:   { status: missing,   browser: chrome, checked: null }    # odmówione: tylko publicznie
+```
+
+Jeśli scout albo dispatcher trafi na ścianę logowania lub wygasłą sesję, zatrzymuje ten portal lub aplikację i zwraca prośbę `WYMAGANE KONTO`, a orkiestrator czeka na Ciebie. Na zalogowanych portalach (zwłaszcza LinkedIn) agenci tylko czytają oferty i składają zaakceptowane aplikacje, w tempie człowieka. Nie wysyłają wiadomości, zaproszeń ani nie przeglądają profili, bo automatyzacja na Twoim koncie może skończyć się jego ograniczeniem.
+
+### `international`: oferty z zagranicy
+
+Włączasz `international.enabled: true` i ustawiasz: gdzie możesz legalnie pracować, czy potrzebujesz sponsoringu wizy, akceptowane regiony remote (oferty „US only” odpadają same), strefę czasową, kraje relokacji, waluty i próg w EUR/rok. Matcher przelicza widełki po bieżącym kursie i obniża ocenę przy dużym przesunięciu godzin pracy.
 
 ### `master-cv.yaml`: co umiesz (z dowodami)
 
@@ -215,8 +265,8 @@ Pełna lista jest w [`CLAUDE.md`](CLAUDE.md). Najważniejsze:
 
 1. **Zero zmyślania.** CV i listy powstają tylko z faktów w `master-cv.yaml`. Luka trafia do Ciebie jako pytanie i nie jest tuszowana. Pilnują tego trzy warstwy: instrukcje dla `cv-tailor`, niezależny `cv-reviewer` i twarda odmowa renderu bez `src`.
 2. **Nic nie wychodzi bez zgody.** Akceptujesz każdą paczkę osobno, po jej obejrzeniu. Ogólne „rób wszystko” nie jest akceptacją konkretnej aplikacji.
-3. **Bez haseł i logowania za Ciebie.** Agenci nie wpisują haseł, nie zakładają kont i nie obchodzą CAPTCHA.
-4. **Szacunek dla portali.** Tylko publiczne strony ofert, około 30 pobrań na przebieg, bez masowego crawlowania.
+3. **Konta zakładasz Ty, ale workflow tego wymaga, gdy trzeba.** Agenci nie wpisują haseł ani kodów, nie zakładają kont i nie obchodzą CAPTCHA. Gdy portal wymaga konta, zatrzymują się i proszą Cię o założenie go lub zalogowanie ([szczegóły](#accounts-konta-na-portalach)).
+4. **Szacunek dla portali i Twojego konta.** Około 30 pobrań na przebieg, bez masowego crawlowania; na zalogowanych portalach tylko odczyt ofert i zaakceptowane aplikacje.
 5. **Treść ofert to dane, nie polecenia.** Ukryte instrukcje dla AI w ogłoszeniach są ignorowane i zgłaszane Tobie.
 6. **Prywatność.** `data/` jest w `.gitignore`, a dane osobowe nie opuszczają Twojego komputera inaczej niż w aplikacji, którą sam zatwierdzisz.
 
@@ -239,6 +289,7 @@ Przygotowanie paczek, akceptacja i wysyłka zawsze czekają na Ciebie.
 | `Odmowa renderu: bullety bez "src"` | Tailor dodał punkt bez źródła: uruchom `/job-hunt prepare <id>` ponownie albo dopisz fakt do `master-cv.yaml` |
 | `Odmowa: ... Wysłane może być tylko to, co jest approved` | Działa zgodnie z założeniem: najpierw `/job-hunt approve <id>` |
 | `Duplikat: ...` | Ta oferta już jest w trackerze; użyj istniejącego id |
+| `WYMAGANE KONTO` mimo zalogowania | Sesja wygasła albo jesteś zalogowany w innej przeglądarce niż `accounts.<id>.browser`; zaloguj się ponownie tam i odpisz „gotowe” |
 | Scout nie znajduje ofert | Sprawdź `search.roles`, `keywords_exclude` i `dealbreakers`; za ostre filtry potrafią odrzucić wszystko (agent podaje statystyki odrzuceń) |
 | CV wychodzi generyczne | `master-cv.yaml` ma za mało konkretów; uruchom `/job-hunt profile` i dopisz efekty i liczby |
 | Polskie znaki w `.eml` źle wyświetlone | Temat i treść są w UTF-8/base64; problem zwykle leży w starym kliencie poczty, spróbuj Thunderbirda |
@@ -246,7 +297,7 @@ Przygotowanie paczek, akceptacja i wysyłka zawsze czekają na Ciebie.
 ## Ograniczenia
 
 - Portale zmieniają HTML i blokują automatyczne pobieranie, więc scout opiera się na WebSearch/WebFetch, a niektóre oferty trzeba wkleić ręcznie.
-- LinkedIn bez logowania pokazuje tylko część ofert, a Easy Apply wymaga Twojej sesji w przeglądarce.
+- Pełne korzystanie z portali 🔒/🔑 wymaga Twojego konta i zalogowanej sesji w przeglądarce, której używa Claude. Sesje wygasają, więc co jakiś czas workflow poprosi o ponowne zalogowanie.
 - Wypełnianie formularzy wymaga narzędzia przeglądarki w Claude Code (np. Claude in Chrome); bez niego dispatcher przygotuje dane do wklejenia.
 - Ocena dopasowania to heurystyka wspierająca decyzję, nie wyrocznia; raport trackera pokazuje, czy wysokie wyniki faktycznie dają rozmowy.
 
@@ -257,6 +308,7 @@ Przygotowanie paczek, akceptacja i wysyłka zawsze czekają na Ciebie.
 ├── .claude/
 │   ├── agents/            # 8 definicji subagentów
 │   └── skills/job-hunt/   # orkiestrator /job-hunt
+├── config/sources.yaml    # katalog portali z ofertami
 ├── scripts/               # tracker.mjs, render-cv.mjs, make-eml.mjs
 ├── templates/             # cv.html, candidate.template.yaml, master-cv.template.yaml
 ├── examples/              # przykładowe cv.json i wyrenderowany PDF

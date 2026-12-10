@@ -22,14 +22,30 @@ search:
   seniority: [junior]      # intern | junior | mid | senior
   keywords_include: []     # słowa, które MUSZĄ/powinny być w ofercie (np. ".NET", "Angular")
   keywords_exclude: []     # np. "PHP", "cold calling"
-  sources:                 # gdzie szuka job-scout
-    - justjoin.it
-    - nofluffjobs.com
-    - pracuj.pl
-    - rocketjobs.pl
-    - bulldogjob.pl
-    - linkedin.com/jobs    # tylko publiczne listingi, bez logowania
+  sources:                 # grupy i/lub id portali z config/sources.yaml
+    groups: [pl]           # pl | global | eu | remote | startups | niche | careers_pages
+    include: []            # pojedyncze portale spoza włączonych grup, np. [hitmarker, rustjobs]
+    exclude: []            # wyłączone mimo grupy, np. [glassdoor]
+    niche_auto: true       # dobieraj portale z grupy `niche` po tagach pasujących do roles/keywords_include
   max_offer_age_days: 21
+
+international:             # tylko gdy szukasz poza Polską / remote dla firm zagranicznych
+  enabled: false
+  work_authorization: [EU] # gdzie możesz legalnie pracować bez wizy: EU | UK | US | CH | ...
+  needs_visa_sponsorship: false
+  remote_regions_ok: [EU, EMEA, Worldwide]   # oferty "Remote (US only)" odpadają automatycznie
+  timezone: Europe/Warsaw
+  max_timezone_overlap_shift_h: 3            # ile godzin przesunięcia pracy akceptujesz
+  relocation_countries: [] # np. [DE, NL, CH, PT]; pusto = bez relokacji
+  currencies_ok: [EUR, USD, GBP, CHF]
+  salary_min_eur_year: null                  # próg dla ofert zagranicznych (brutto/rok lub B2B rocznie)
+  cv_language: en
+
+accounts:                  # konta na portalach — zakłada i loguje się WYŁĄCZNIE user; agenci tylko sprawdzają status
+  # <id portalu z config/sources.yaml>: { status: missing | created | logged_in, browser: chrome | builtin, checked: YYYY-MM-DD }
+  # status logged_in = jesteś zalogowany w tej przeglądarce, z której korzysta Claude (Claude in Chrome lub wbudowana)
+  linkedin: { status: missing, browser: chrome, checked: null }
+  # przykład: pracuj: { status: logged_in, browser: chrome, checked: 2026-12-10 }
 
 conditions:
   locations: [TODO]        # miasta
