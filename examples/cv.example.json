@@ -1,0 +1,18 @@
+{
+  "lang": "pl",
+  "personal": { "full_name": "Jan Przykładowy", "headline": "Junior .NET / Angular Developer", "email": "jan@example.com", "phone": "+48 600 000 000", "city": "Kraków",
+                "links": [{ "label": "GitHub", "url": "https://github.com/przyklad" }] },
+  "summary": "Student informatyki budujący aplikacje webowe w ASP.NET Core i Angularze. Autor aplikacji do budżetu domowego z importem paragonów. Szukam roli juniorskiej w zespole z code review.",
+  "skills": [{ "group": "Backend", "items": ["C#", "ASP.NET Core", "Entity Framework", "PostgreSQL"] },
+             { "group": "Frontend", "items": ["Angular", "TypeScript", "RxJS"] },
+             { "group": "Narzędzia", "items": ["Git", "Docker Compose", "GitHub Actions"] }],
+  "experience": [],
+  "projects": [{ "name": "Budget Tracker", "url": "https://github.com/przyklad/budget", "stack": ["ASP.NET Core", "Angular", "PostgreSQL"],
+                 "bullets": [{ "text": "Zbudowałem REST API w ASP.NET Core z uwierzytelnianiem JWT i migracjami EF Core.", "src": ["prj-budget-1"] },
+                             { "text": "Zaimplementowałem kaskadowy import paragonów z walidacją i raportem błędów.", "src": ["prj-budget-2"] }] }],
+  "education": [{ "school": "Politechnika Przykładowa", "degree": "inżynier (w trakcie)", "field": "Informatyka", "period": "2023 – obecnie", "notes": ["Praca inżynierska: tomografia impedancyjna na ESP32"] }],
+  "certificates": [],
+  "languages": [{ "name": "polski", "level": "ojczysty" }, { "name": "angielski", "level": "B2" }],
+  "interests": [],
+  "rodo": "Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (RODO)."
+}

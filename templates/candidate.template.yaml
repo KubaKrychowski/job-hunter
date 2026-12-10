@@ -1,0 +1,93 @@
+# Profil wymagań kandydata — wypełnia agent `candidate-configurator` (/profile).
+# Wszystko, co jest TODO, configurator dopyta. Można też edytować ręcznie.
+
+meta:
+  updated: TODO            # YYYY-MM-DD
+  version: 1
+
+personal:                  # trafia do nagłówka CV
+  full_name: TODO
+  headline: TODO           # np. "Junior .NET / Angular Developer"
+  email: TODO
+  phone: TODO
+  city: TODO
+  links:
+    github: TODO
+    linkedin: TODO
+    portfolio: TODO
+
+search:
+  roles:                   # stanowiska docelowe, od najbardziej chcianego
+    - TODO
+  seniority: [junior]      # intern | junior | mid | senior
+  keywords_include: []     # słowa, które MUSZĄ/powinny być w ofercie (np. ".NET", "Angular")
+  keywords_exclude: []     # np. "PHP", "cold calling"
+  sources:                 # grupy i/lub id portali z config/sources.yaml
+    groups: [pl]           # pl | global | eu | remote | startups | niche | careers_pages
+    include: []            # pojedyncze portale spoza włączonych grup, np. [hitmarker, rustjobs]
+    exclude: []            # wyłączone mimo grupy, np. [glassdoor]
+    niche_auto: true       # dobieraj portale z grupy `niche` po tagach pasujących do roles/keywords_include
+  max_offer_age_days: 21
+
+international:             # tylko gdy szukasz poza Polską / remote dla firm zagranicznych
+  enabled: false
+  work_authorization: [EU] # gdzie możesz legalnie pracować bez wizy: EU | UK | US | CH | ...
+  needs_visa_sponsorship: false
+  remote_regions_ok: [EU, EMEA, Worldwide]   # oferty "Remote (US only)" odpadają automatycznie
+  timezone: Europe/Warsaw
+  max_timezone_overlap_shift_h: 3            # ile godzin przesunięcia pracy akceptujesz
+  relocation_countries: [] # np. [DE, NL, CH, PT]; pusto = bez relokacji
+  currencies_ok: [EUR, USD, GBP, CHF]
+  salary_min_eur_year: null                  # próg dla ofert zagranicznych (brutto/rok lub B2B rocznie)
+  cv_language: en
+
+accounts:                  # konta na portalach — zakłada i loguje się WYŁĄCZNIE user; agenci tylko sprawdzają status
+  # <id portalu z config/sources.yaml>: { status: missing | created | logged_in, browser: chrome | builtin, checked: YYYY-MM-DD }
+  # status logged_in = jesteś zalogowany w tej przeglądarce, z której korzysta Claude (Claude in Chrome lub wbudowana)
+  linkedin: { status: missing, browser: chrome, checked: null }
+  # przykład: pracuj: { status: logged_in, browser: chrome, checked: 2026-12-10 }
+
+conditions:
+  locations: [TODO]        # miasta
+  work_mode: [remote, hybrid]   # remote | hybrid | office
+  max_office_days_per_week: 2
+  relocation: false
+  contract: [uop, b2b]     # uop | b2b | uz | uod | staz
+  salary:
+    currency: PLN
+    period: month          # month | hour
+    min_net_b2b: null      # liczby; null = bez progu
+    min_gross_uop: null
+    target_gross_uop: null
+  hours: full_time         # full_time | part_time | flexible (np. pod studia)
+  start_date: TODO         # "ASAP" lub YYYY-MM-DD
+  languages:
+    polish: native
+    english: TODO          # A1..C2
+
+dealbreakers:              # twarde filtry — oferta odpada bez dyskusji
+  - TODO                   # np. "praca 5 dni w biurze", "brak widełek", "tylko senior"
+
+priorities:                # wagi dla job-matcher (suma dowolna, normalizowana)
+  tech_fit: 5
+  salary: 3
+  work_mode: 3
+  growth_mentoring: 4
+  company_domain: 1
+  commute: 2
+
+domains:
+  preferred: []            # np. fintech, gamedev, embedded
+  avoided: []              # np. gambling, adtech
+
+application:
+  max_per_week: 10
+  default_language: pl
+  cover_letter: when_requested   # always | when_requested | never
+  follow_up_after_days: 10
+  rodo_clause_pl: >-
+    Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych
+    do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego
+    i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO).
+  rodo_clause_future_pl: null    # opcjonalnie zgoda na przyszłe rekrutacje
+  tone: konkretny, bez korpomowy

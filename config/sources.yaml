@@ -1,0 +1,79 @@
+# Katalog portali z ofertami, z którego korzysta job-scout.
+# Które grupy/portale są aktywne, decyduje `search.sources` w data/profile/candidate.yaml.
+#
+# Pola:
+#   url        — strona główna / listing
+#   query      — jak szukać (site: dla WebSearch lub wzór URL listingu)
+#   auth       — none: przeglądanie i aplikowanie bez konta
+#                apply: konto potrzebne do aplikowania (oferty widać publicznie)
+#                view: bez logowania widać tylko część ofert / treści (i konto potrzebne do aplikowania)
+#   region     — pl | eu | de | ch | nordics | uk | us | global
+#   remote     — czy portal jest głównie zdalny
+#   salary     — czy oferty zwykle mają widełki (oszczędza fetchy przy filtrze "brak widełek")
+#   note       — na co uważać
+# Portale zmieniają się szybko: jeśli strona nie działa, przekierowuje gdzie indziej albo nie ma
+# świeżych ofert — scout pomija ją i zgłasza w raporcie, żeby usunąć ją z katalogu.
+
+groups:
+
+  pl:                                # polskie, ogólne IT
+    - { id: justjoin,     url: https://justjoin.it,          query: "site:justjoin.it", auth: none,          region: pl, salary: true }
+    - { id: nofluffjobs,  url: https://nofluffjobs.com,      query: "site:nofluffjobs.com", auth: none,      region: pl, salary: true, note: "widełki obowiązkowe" }
+    - { id: theprotocol,  url: https://theprotocol.it,       query: "site:theprotocol.it", auth: apply,       region: pl, salary: true, note: "IT-owy portal Grupy Pracuj; często te same oferty co pracuj.pl — deduplikuj" }
+    - { id: pracuj,       url: https://www.pracuj.pl,        query: "site:pracuj.pl praca IT", auth: apply,   region: pl, salary: partial }
+    - { id: rocketjobs,   url: https://rocketjobs.pl,        query: "site:rocketjobs.pl", auth: none,        region: pl, salary: true, note: "siostra justjoin — także role nie-dev (QA, PM, analityk)" }
+    - { id: bulldogjob,   url: https://bulldogjob.pl,        query: "site:bulldogjob.pl", auth: none,        region: pl, salary: partial }
+    - { id: solidjobs,    url: https://solid.jobs,           query: "site:solid.jobs", auth: none,           region: pl, salary: true }
+    - { id: linkedin,     url: https://www.linkedin.com/jobs, query: "site:linkedin.com/jobs/view", auth: view, region: global, salary: partial, note: "tylko publiczne listingi, bez logowania; Easy Apply wymaga sesji usera" }
+
+  global:                            # duże agregatory międzynarodowe
+    - { id: indeed,       url: https://www.indeed.com,       query: "site:indeed.com/viewjob", auth: apply,   region: global, salary: partial, note: "lokalne domeny: de.indeed.com, uk.indeed.com, nl.indeed.com" }
+    - { id: glassdoor,    url: https://www.glassdoor.com,    query: "site:glassdoor.com/job-listing", auth: view, region: global, salary: partial, note: "część treści za loginem — pomijaj" }
+    - { id: wttj,         url: https://www.welcometothejungle.com, query: "site:welcometothejungle.com/en/companies jobs", auth: apply, region: eu, salary: partial, note: "dawne Otta; mocne FR/UK/ES" }
+    - { id: builtin,      url: https://builtin.com,          query: "site:builtin.com/job", auth: none,      region: us, salary: true }
+    - { id: dice,         url: https://www.dice.com,         query: "site:dice.com/job-detail", auth: apply,  region: us, salary: partial, note: "USA — sprawdź work authorization" }
+
+  eu:                                # Europa, IT, często z relokacją
+    - { id: eures,        url: https://eures.europa.eu,      query: "site:eures.europa.eu", auth: apply,      region: eu, salary: partial, note: "oficjalny portal mobilności UE" }
+    - { id: arbeitnow,    url: https://www.arbeitnow.com,    query: "site:arbeitnow.com/jobs", auth: none,   region: de, salary: partial, note: "filtr 'visa sponsorship' i 'English speaking'" }
+    - { id: germantechjobs, url: https://germantechjobs.de,  query: "site:germantechjobs.de", auth: none,    region: de, salary: true }
+    - { id: berlinstartupjobs, url: https://berlinstartupjobs.com, query: "site:berlinstartupjobs.com", auth: none, region: de, salary: partial }
+    - { id: swissdevjobs, url: https://swissdevjobs.ch,      query: "site:swissdevjobs.ch", auth: none,      region: ch, salary: true, note: "CH spoza UE — pozwolenie na pracę dla obywateli UE prostsze, ale sprawdź" }
+    - { id: landingjobs,  url: https://landing.jobs,         query: "site:landing.jobs/at", auth: none,      region: eu, salary: true, note: "Portugalia + remote w Europie" }
+    - { id: thehub,       url: https://thehub.io,            query: "site:thehub.io/jobs", auth: none,       region: nordics, salary: partial, note: "startupy nordyckie" }
+    - { id: relocateme,   url: https://relocate.me,          query: "site:relocate.me", auth: none,          region: eu, salary: true, note: "tylko oferty z pakietem relokacyjnym" }
+    - { id: eutechjobs,   url: https://www.eutechjobs.com,   query: "site:eutechjobs.com", auth: none,       region: eu, salary: partial }
+
+  remote:                            # praca zdalna — UWAGA na ograniczenia geograficzne
+    - { id: weworkremotely, url: https://weworkremotely.com, query: "site:weworkremotely.com/remote-jobs", auth: none, region: global, remote: true, salary: partial }
+    - { id: remoteok,     url: https://remoteok.com,         query: "site:remoteok.com/remote-jobs", auth: none, region: global, remote: true, salary: true }
+    - { id: remotive,     url: https://remotive.com,         query: "site:remotive.com/remote-jobs", auth: none, region: global, remote: true, salary: partial }
+    - { id: himalayas,    url: https://himalayas.app,        query: "site:himalayas.app/companies jobs", auth: none, region: global, remote: true, salary: true, note: "dobry filtr po strefie czasowej i kraju" }
+    - { id: workingnomads, url: https://www.workingnomads.com, query: "site:workingnomads.com/jobs", auth: none, region: global, remote: true, salary: partial }
+    - { id: euremotejobs, url: https://euremotejobs.com,     query: "site:euremotejobs.com", auth: none,     region: eu, remote: true, salary: partial, note: "remote z Europy — najmniej problemów z 'US only'" }
+    - { id: nodesk,       url: https://nodesk.co/remote-jobs, query: "site:nodesk.co/remote-jobs", auth: none, region: global, remote: true, salary: partial }
+    - { id: 4dayweek,     url: https://4dayweek.io,          query: "site:4dayweek.io/remote-job", auth: none, region: global, remote: true, salary: true, note: "firmy z 4-dniowym tygodniem pracy" }
+
+  startups:                          # startupy, early-stage
+    - { id: wellfound,    url: https://wellfound.com,        query: "site:wellfound.com/jobs", auth: apply,   region: global, salary: true, note: "dawne AngelList Talent; aplikacja wymaga konta" }
+    - { id: workatastartup, url: https://www.workatastartup.com, query: "site:workatastartup.com/jobs", auth: apply, region: global, salary: true, note: "spółki Y Combinator" }
+    - { id: hn-whoishiring, url: https://news.ycombinator.com, query: "site:news.ycombinator.com \"Ask HN: Who is hiring\"", auth: none, region: global, salary: partial, note: "comiesięczny wątek; aplikacja zwykle mailem do autora komentarza; czytaj tylko wątek z bieżącego miesiąca" }
+
+  niche:                             # niszowe — wg stacku / branży; włączaj pojedynczo
+    - { id: rustjobs,     url: https://rustjobs.dev,         query: "site:rustjobs.dev", auth: none,         region: global, tags: [rust] }
+    - { id: golangcafe,   url: https://golang.cafe,          query: "site:golang.cafe", auth: none,          region: global, tags: [go] }
+    - { id: pythonjobs,   url: https://www.python.org/jobs,  query: "site:python.org/jobs", auth: none,      region: global, tags: [python] }
+    - { id: larajobs,     url: https://larajobs.com,         query: "site:larajobs.com", auth: none,         region: global, tags: [php, laravel] }
+    - { id: vuejobs,      url: https://vuejobs.com,          query: "site:vuejobs.com", auth: none,          region: global, tags: [vue, frontend] }
+    - { id: aijobs,       url: https://aijobs.net,           query: "site:aijobs.net", auth: none,           region: global, tags: [ml, ai, data] }
+    - { id: web3career,   url: https://web3.career,          query: "site:web3.career", auth: none,          region: global, tags: [web3, blockchain], note: "dużo niestabilnych firm — matcher ma sprawdzać finansowanie" }
+    - { id: hitmarker,    url: https://hitmarker.net,        query: "site:hitmarker.net/jobs", auth: none,   region: global, tags: [gamedev] }
+    - { id: workwithindies, url: https://www.workwithindies.com, query: "site:workwithindies.com", auth: none, region: global, tags: [gamedev, indie] }
+    - { id: climatebase,  url: https://climatebase.org,      query: "site:climatebase.org/job", auth: none,  region: global, tags: [climate, energy] }
+    - { id: embeddedjobs, url: null,                         query: "embedded firmware engineer junior (ESP32 OR STM32 OR \"embedded C\") jobs", auth: none, region: global, tags: [embedded, iot], note: "brak dobrego dedykowanego portalu — zapytanie ogólne + strony karier firm hardware'owych" }
+
+  careers_pages:                     # ATS-y firm: oferty, których często nie ma na portalach
+    - { id: greenhouse,   url: https://boards.greenhouse.io, query: "site:boards.greenhouse.io", auth: none,  region: global, salary: partial }
+    - { id: lever,        url: https://jobs.lever.co,        query: "site:jobs.lever.co", auth: none,         region: global, salary: partial }
+    - { id: ashby,        url: https://jobs.ashbyhq.com,     query: "site:jobs.ashbyhq.com", auth: none,      region: global, salary: partial }
+    - { id: workable,     url: https://apply.workable.com,   query: "site:apply.workable.com", auth: none,    region: global, salary: partial }

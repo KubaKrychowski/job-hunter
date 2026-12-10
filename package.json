@@ -1,0 +1,12 @@
+{
+  "name": "job-hunter",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "tracker": "node scripts/tracker.mjs",
+    "render": "node scripts/render-cv.mjs",
+    "eml": "node scripts/make-eml.mjs",
+    "example": "node -e \"const f=require('fs');f.mkdirSync('data/applications/00000000-example',{recursive:true});f.copyFileSync('examples/cv.example.json','data/applications/00000000-example/cv.json')\" && node scripts/render-cv.mjs 00000000-example"
+  }
+}
