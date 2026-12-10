@@ -1,0 +1,77 @@
+# Profil wymagań kandydata — wypełnia agent `candidate-configurator` (/profile).
+# Wszystko, co jest TODO, configurator dopyta. Można też edytować ręcznie.
+
+meta:
+  updated: TODO            # YYYY-MM-DD
+  version: 1
+
+personal:                  # trafia do nagłówka CV
+  full_name: TODO
+  headline: TODO           # np. "Junior .NET / Angular Developer"
+  email: TODO
+  phone: TODO
+  city: TODO
+  links:
+    github: TODO
+    linkedin: TODO
+    portfolio: TODO
+
+search:
+  roles:                   # stanowiska docelowe, od najbardziej chcianego
+    - TODO
+  seniority: [junior]      # intern | junior | mid | senior
+  keywords_include: []     # słowa, które MUSZĄ/powinny być w ofercie (np. ".NET", "Angular")
+  keywords_exclude: []     # np. "PHP", "cold calling"
+  sources:                 # gdzie szuka job-scout
+    - justjoin.it
+    - nofluffjobs.com
+    - pracuj.pl
+    - rocketjobs.pl
+    - bulldogjob.pl
+    - linkedin.com/jobs    # tylko publiczne listingi, bez logowania
+  max_offer_age_days: 21
+
+conditions:
+  locations: [TODO]        # miasta
+  work_mode: [remote, hybrid]   # remote | hybrid | office
+  max_office_days_per_week: 2
+  relocation: false
+  contract: [uop, b2b]     # uop | b2b | uz | uod | staz
+  salary:
+    currency: PLN
+    period: month          # month | hour
+    min_net_b2b: null      # liczby; null = bez progu
+    min_gross_uop: null
+    target_gross_uop: null
+  hours: full_time         # full_time | part_time | flexible (np. pod studia)
+  start_date: TODO         # "ASAP" lub YYYY-MM-DD
+  languages:
+    polish: native
+    english: TODO          # A1..C2
+
+dealbreakers:              # twarde filtry — oferta odpada bez dyskusji
+  - TODO                   # np. "praca 5 dni w biurze", "brak widełek", "tylko senior"
+
+priorities:                # wagi dla job-matcher (suma dowolna, normalizowana)
+  tech_fit: 5
+  salary: 3
+  work_mode: 3
+  growth_mentoring: 4
+  company_domain: 1
+  commute: 2
+
+domains:
+  preferred: []            # np. fintech, gamedev, embedded
+  avoided: []              # np. gambling, adtech
+
+application:
+  max_per_week: 10
+  default_language: pl
+  cover_letter: when_requested   # always | when_requested | never
+  follow_up_after_days: 10
+  rodo_clause_pl: >-
+    Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych
+    do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego
+    i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO).
+  rodo_clause_future_pl: null    # opcjonalnie zgoda na przyszłe rekrutacje
+  tone: konkretny, bez korpomowy

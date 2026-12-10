@@ -1,0 +1,50 @@
+# MASTER CV — pełna, nadmiarowa pula faktów o kandydacie.
+# cv-tailor WYBIERA z tego pliku i przeformułowuje; niczego spoza niego nie dopisuje.
+# Im więcej konkretów (liczby, stack, efekt), tym lepsze dopasowane CV.
+# Każdy punkt ma `id`, żeby było widać, skąd wziął się bullet w CV.
+
+summary_variants:          # krótkie bio pod różne role; tailor wybiera / skleja
+  - id: sum-general
+    lang: pl
+    text: TODO
+
+experience:                # praca, staże, freelance, praktyki
+  - id: exp-TODO
+    company: TODO
+    role: TODO
+    start: YYYY-MM
+    end: present           # albo YYYY-MM
+    location: TODO
+    stack: []
+    bullets:
+      - id: exp-TODO-1
+        text: TODO         # co zrobiłeś + czym + jaki efekt (liczba jeśli się da)
+        tags: []           # np. [backend, dotnet, sql]
+
+projects:                  # projekty własne / studenckie — ważne na juniora
+  - id: prj-TODO
+    name: TODO
+    url: null
+    stack: []
+    bullets:
+      - id: prj-TODO-1
+        text: TODO
+        tags: []
+
+education:
+  - id: edu-TODO
+    school: TODO
+    degree: TODO
+    field: TODO
+    start: YYYY
+    end: YYYY              # lub "w trakcie"
+    notes: []              # np. temat pracy inżynierskiej
+
+skills:                    # poziom: basic | working | strong
+  - { name: TODO, level: working, years: 0, tags: [] }
+
+certificates: []           # { id, name, issuer, date, url }
+languages:
+  - { name: polski, level: ojczysty }
+  - { name: angielski, level: TODO }
+interests: []              # opcjonalnie, krótko

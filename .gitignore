@@ -1,0 +1,5 @@
+# Dane osobowe i aplikacje zostają lokalnie
+data/**
+!data/**/
+!data/**/.gitkeep
+node_modules/

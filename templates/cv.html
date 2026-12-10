@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<style>
+  /* Jednokolumnowy, ATS-friendly: prawdziwy tekst, standardowe nagłówki, bez tabel i ikon. */
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+  :root { --accent: #1f4e79; --ink: #1a1a1a; --muted: #555; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.38; margin: 0; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 8px; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: .3px; }
+  .headline { font-size: 11pt; color: var(--accent); font-weight: 600; margin-top: 1px; }
+  .contact { color: var(--muted); font-size: 9pt; margin-top: 4px; }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .8px; color: var(--accent);
+       margin: 11px 0 4px; border-bottom: 1px solid #d5dde6; padding-bottom: 2px; }
+  .item { margin-bottom: 6px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .role { font-weight: 600; }
+  .org { color: var(--muted); }
+  .period { color: var(--muted); white-space: nowrap; font-size: 9pt; }
+  .stack { color: var(--muted); font-size: 9pt; }
+  ul { margin: 2px 0 0 0; padding-left: 16px; }
+  li { margin: 1px 0; }
+  .skills p { margin: 1px 0; }
+  .skills b { font-weight: 600; }
+  p { margin: 2px 0; }
+  .rodo { margin-top: 14px; font-size: 7.5pt; color: var(--muted); line-height: 1.3; }
+</style>
+</head>
+<body>
+{{body}}
+</body>
+</html>
